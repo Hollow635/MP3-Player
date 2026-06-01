@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>MyMP3</title>
+
+  <link rel="stylesheet" href="../css/style.css" />
+
+</head>
+
+<body>
+
+  <!-- =====================================
+       APP
+  ====================================== -->
+
+  <div class="app">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+      <div class="logo">
+        <h1>MyPlayer</h1>
+      </div>
+
+      <!-- MENU -->
+
+      <nav class="menu">
+
+        <ul>
+
+          <li class="active">
+            🏠 Inicio
+          </li>
+
+          <li>
+            🎵 Biblioteca
+          </li>
+
+          <li>
+            ❤️ Favoritos
+          </li>
+
+          <li>
+            📂 Playlists
+          </li>
+
+        </ul>
+
+      </nav>
+
+      <!-- CREATE PLAYLIST -->
+
+      <div class="create-playlist">
+
+        <button id="newPlaylistBtn">
+          + Nueva Playlist
+        </button>
+
+      </div>
+
+      <!-- PLAYLISTS -->
+
+      <div class="playlist-section">
+
+        <h3>Mis Playlists</h3>
+
+        <ul
+          class="playlists"
+          id="playlistList"
+        >
+
+          <li>🔥 Favoritas</li>
+          <li>🎧 Chill</li>
+          <li>🚗 Ruta</li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+      <!-- =====================================
+           TOPBAR
+      ====================================== -->
+
+      <header class="topbar">
+
+        <div class="search-box">
+
+          <input
+            type="text"
+            placeholder="Buscar canciones..."
+          />
+
+        </div>
+
+        <div class="user-area">
+
+          <button class="upload-btn">
+            + Cargar Música
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- =====================================
+           HOME PAGE
+      ====================================== -->
+
+      <section class="page active-page">
+
+        <div class="welcome">
+
+          <h2>Bienvenido</h2>
+
+          <p>
+            Escucha tu música offline.
+          </p>
+
+        </div>
+
+        <!-- RECIENTES -->
+
+        <section class="recent-section">
+
+          <h3>Recientemente agregado</h3>
+
+          <div class="card-container">
+
+            <div class="music-card">
+
+              <div class="cover"></div>
+
+              <h4>Nombre Canción</h4>
+
+              <p>Artista</p>
+
+            </div>
+
+            <div class="music-card">
+
+              <div class="cover"></div>
+
+              <h4>Nombre Canción</h4>
+
+              <p>Artista</p>
+
+            </div>
+
+            <div class="music-card">
+
+              <div class="cover"></div>
+
+              <h4>Nombre Canción</h4>
+
+              <p>Artista</p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </section>
+
+      <!-- =====================================
+           BIBLIOTECA
+      ====================================== -->
+
+      <section class="page">
+
+        <div class="section-header">
+
+          <h2>Biblioteca</h2>
+
+          <p>
+            Todas tus canciones
+          </p>
+
+        </div>
+
+        <div
+          class="songs-grid"
+          id="libraryContainer"
+        >
+
+          <!-- SONG CARD -->
+
+          <div class="song-card">
+
+            <div class="song-cover"></div>
+
+            <div class="song-content">
+
+              <h4>Numb</h4>
+
+              <p>Linkin Park</p>
+
+            </div>
+
+            <div class="song-actions">
+
+              <button>▶</button>
+              <button>❤️</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           FAVORITOS
+      ====================================== -->
+
+      <section class="page">
+
+        <div class="section-header">
+
+          <h2>Favoritos</h2>
+
+          <p>
+            Tus canciones favoritas
+          </p>
+
+        </div>
+
+        <div
+          class="songs-grid"
+          id="favoritesContainer"
+        >
+
+          <!-- FAVORITE SONG -->
+
+          <div class="song-card">
+
+            <div class="song-cover"></div>
+
+            <div class="song-content">
+
+              <h4>In The End</h4>
+
+              <p>Linkin Park</p>
+
+            </div>
+
+            <div class="song-actions">
+
+              <button>▶</button>
+              <button>❤️</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           PLAYLISTS
+      ====================================== -->
+
+      <section class="page">
+
+        <div class="section-header">
+
+          <h2>Playlists</h2>
+
+          <p>
+            Organiza tu música
+          </p>
+
+        </div>
+
+        <!-- PLAYLIST INFO -->
+
+        <div class="playlist-banner">
+
+          <div class="playlist-cover"></div>
+
+          <div class="playlist-data">
+
+            <span>PLAYLIST</span>
+
+            <h2>Favoritas</h2>
+
+            <p>15 canciones</p>
+
+          </div>
+
+        </div>
+
+        <!-- PLAYLIST SONGS -->
+
+        <div
+          class="songs-grid"
+          id="playlistSongsContainer"
+        >
+
+          <div class="song-card">
+
+            <div class="song-cover"></div>
+
+            <div class="song-content">
+
+              <h4>Believer</h4>
+
+              <p>Imagine Dragons</p>
+
+            </div>
+
+            <div class="song-actions">
+
+              <button>▶</button>
+              <button>🗑</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- =====================================
+       PLAYER
+  ====================================== -->
+
+  <footer class="player">
+
+    <!-- SONG INFO -->
+
+    <div class="song-info">
+
+      <div class="song-cover"></div>
+
+      <div class="song-details">
+
+        <h4>No hay canción</h4>
+
+        <p>Selecciona una canción</p>
+
+      </div>
+
+    </div>
+
+    <!-- CONTROLS -->
+
+    <div class="controls">
+
+      <button>⏮</button>
+
+      <button>▶</button>
+
+      <button>⏭</button>
+
+    </div>
+
+    <!-- PROGRESS -->
+
+    <div class="progress-area">
+
+      <span>0:00</span>
+
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="0"
+      />
+
+      <span>0:00</span>
+
+    </div>
+
+    <!-- VOLUME -->
+
+    <div class="volume-area">
+
+      <span>🔊</span>
+
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="80"
+      />
+
+    </div>
+
+  </footer>
+
+  <!-- =====================================
+       MODAL PLAYLIST
+  ====================================== -->
+
+  <div
+    class="modal"
+    id="playlistModal"
+  >
+
+    <div class="modal-content">
+
+      <h2>Nueva Playlist</h2>
+
+      <input
+        type="text"
+        placeholder="Nombre playlist"
+      />
+
+      <div class="modal-buttons">
+
+        <button>
+          Cancelar
+        </button>
+
+        <button>
+          Crear
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<<script src="../js/storage.js"></script>
+<script src="../js/app.js"></script>
+
+</body>
+</html>
